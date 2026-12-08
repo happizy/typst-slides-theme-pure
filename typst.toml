@@ -1,0 +1,20 @@
+[package]
+name = "pure-slides"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["Martin Rouxel <@happizy>"]
+license = "MIT-0"
+description = "A powerful slides theme with beamer-style speaker notes and dark mode."
+keywords = ["slides", "speaker notes", "streamlined"]
+categories = ["presentation"]
+compiler = "0.15.1"
+exclude = [
+  "/assets/",
+  "/theme/fonts/",
+  "/theme/theme-assets/",
+  "/model/",
+  ".DS_Store",
+  "/refs.bib",
+  "/slides.pdf",
+  "/slides.typ",
+]

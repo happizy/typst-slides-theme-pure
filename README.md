@@ -1,7 +1,9 @@
-# Typst Slides Template
+# Pure Slides
 
 A Typst slide theme with automatic title, contents, section, and content slides,
 plus optional side-by-side speaker notes.
+
+## Repository previews
 
 ### Light theme
 <img width="798" height="597" alt="image" src="https://github.com/user-attachments/assets/72ff3ff2-57de-4879-8bb1-64781bfecde7" />
@@ -12,19 +14,12 @@ plus optional side-by-side speaker notes.
 ### Accent color variations
 <img width="797" height="597" alt="image" src="https://github.com/user-attachments/assets/fb252f32-addb-4f8d-8831-dfa8f1167713" />
 
-
 ## Quick start
 
-Compile the example with the bundled fonts:
-
-```sh
-typst compile slides.typ --font-path theme/fonts
-```
-
-Import the theme and wrap the presentation in `slides`:
+Import the theme and wrap the presentation in `slides`.
 
 ```typ
-#import "theme/typst-theme-izzy.typ": *
+#import "@preview/pure-slides:0.1.0": *
 
 #slides(
   title: [Presentation title],
@@ -56,7 +51,7 @@ slides use a translucent accent box with 6pt of padding on all sides.
 | --- | --- | --- |
 | `content` | Required | Arbitrary Typst slide content. |
 | `title` | `none` | Required presentation title, including when `first-slide` is `false`. |
-| `font` | `"Alegreya"` | Presentation font family. |
+| `font` | `"Libertinus Serif"` | Presentation font family. Pass an installed font name to override it. |
 | `subtitle` | `none` | Subtitle on the generated title slide. |
 | `date` | `none` | Date on the generated title slide. |
 | `authors` | `()` | One author or an array of authors. |
@@ -96,9 +91,10 @@ such as `stroke` and `clip` work too.
 `rdimage` and `rdtable` accept box options in the first pair of parentheses
 and native image or table arguments in the second. Both boxes default to
 `radius: 4pt` and `clip: true`. The table box also defaults to `stroke: 1pt`.
+Use an image from your own project in place of `figure.png`.
 
 ```typ
-#rdimage()("assets/figures/frog.png", width: 8cm)
+#rdimage()(path("figure.png"), width: 8cm)
 #rdtable(radius: 6pt, stroke: 0.5pt)(columns: 2, [First], [Second])
 ```
 
@@ -107,12 +103,6 @@ and native image or table arguments in the second. Both boxes default to
 Set `dark-theme: true` in `slides(...)` to blend the selected `accent-color`
 into the dark page and its surfaces. The palette starts from Solarized teal
 and uses a bright tint of the accent for text. [Solarized palette](https://ethanschoonover.com/solarized/)
-
-Preview the example in dark mode with the bundled light logos.
-
-```sh
-typst compile slides.typ slides-dark.pdf --font-path theme/fonts --input dark-theme=true
-```
 
 ## Speaker notes
 
@@ -157,26 +147,36 @@ one line. The content box ends above the bottom footnote area and gets shorter
 as that area grows. All native arguments remain available, plus `newline: true`:
 
 ```typ
-#footnote[First definition]
-#footnote(newline: true)[Start this definition on a new line]
+A first claim.#footnote[First definition]
+A second claim.#footnote(newline: true)[Start this definition on a new line]
 ```
 
 Call `footnotes-display()` to place the current page's footnotes at that point
 inside the content box:
 
 ```typ
+Text with a footnote.#footnote[This definition appears in the content box.]
 #footnotes-display()
 ```
 
-## French date helper
+## Code blocks
 
-An optional helper formats today's date in French:
+Raw code blocks use the slide palette. Use `zebraw` for line highlighting and
+comments. The package also exports `zebraw-init` and `zebraw-themes` for custom
+styling. [Zebraw documentation](https://typst.app/universe/package/zebraw/)
 
-```typ
-#import "theme/date-fr.typ": date-fr
+## Credits and license
 
-#slides(
-  title: [Présentation],
-  date: date-fr(),
-)[...]
+Pure Slides is based on Diatypst 0.9.3. [Diatypst on Typst Universe](https://typst.app/universe/package/diatypst/)
+The theme source and documentation are licensed under MIT-0. [License](LICENSE)
+
+## Repository demo
+
+Compile the example with the repository's Alegreya fonts.
+
+```sh
+typst compile slides.typ --font-path theme/fonts
 ```
+
+Set `dark-theme` in `slides.typ` to choose the demo's palette and corresponding
+logos. The demo artwork and fonts are kept in the development repository.

@@ -1,12 +1,11 @@
 #import "theme/typst-theme-izzy.typ": *
-// #import "theme/date-fr.typ": date-fr // Optional French date helper.
-
+#import "@preview/ez-today:2.1.0"
 
 #let dark-theme = true
 #let logo-variant = if dark-theme { "white" } else { "black" }
 
 #slides(
-  accent-color: green,
+  accent-color: red,
   dark-theme: dark-theme,
   font: "Alegreya",
   // ratio: 16 / 9,
@@ -17,8 +16,7 @@
   title: [Presentation Title],
   subtitle: [Presentation Subtitle],
   authors: ("Author Name",),
-  date: datetime.today().display("[day] [month repr:short] [year]"),
-  // date: date-fr(), // Requires the optional import above.
+  date: ez-today.today(lang: "en", format: "D M Y"),
   title-logo: (
     image("assets/logos/helmet-" + logo-variant + ".png", height: 0.8cm),
     image("assets/logos/zaku-" + logo-variant + ".png", height: 0.8cm),

@@ -3,6 +3,16 @@
 A Typst slide theme with automatic title, contents, section, and content slides,
 plus optional side-by-side speaker notes.
 
+### Light theme
+<img width="798" height="597" alt="image" src="https://github.com/user-attachments/assets/72ff3ff2-57de-4879-8bb1-64781bfecde7" />
+
+### Dark theme
+<img width="799" height="597" alt="image" src="https://github.com/user-attachments/assets/361397b5-7581-4e40-b518-d8b111d2f3a3" />
+
+### Accent color variations
+<img width="797" height="597" alt="image" src="https://github.com/user-attachments/assets/fb252f32-addb-4f8d-8831-dfa8f1167713" />
+
+
 ## Quick start
 
 Compile the example with the bundled fonts:
